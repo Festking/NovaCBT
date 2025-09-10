@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NovaCBT — Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <section class="card login-card">
+      <div class="avatar-wrap">
+        <img src="Images/avatar.png" alt="Default Avatar" class="avatar">
+      </div>
+
+      <h2>Welcome to NovaCBT</h2>
+      <p class="muted">Enter your full name to begin</p>
+
+      <form id="loginForm" class="login-form">
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+          <label>Course Code</label>
+          <div class="course-code">CSC 422</div>
+        </div>
+
+        <button type="submit" class="btn primary">Start Exam</button>
+      </form>
+    </section>
+  </div>
+
+  <script>
+
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const fullName = document.getElementById("fullName").value.trim();
+  const courseCode = "CSC 422"; // fixed course code
+
+  if(fullName === ""){
+    alert("Please enter your full name.");
+    return;
+  }
+
+  // Save data to localStorage (so exam page can use it)
+  localStorage.setItem("candidateName", fullName);
+  localStorage.setItem("courseCode", courseCode);
+
+  // Redirect to main exam page (your existing faceverify.html)
+  window.location.href = "faceverify.html";
+});
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NovaCBT — Face Verified</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- Top -->
+    <header class="top">
+      <div class="brand">
+        <div class="logo"></div>
+        <div>
+          <h1>NovaCBT</h1>
+          <div class="sub">Face-Verified Proctoring</div>
+        </div>
+      </div>
+      <div class="meta">
+        <button id="exportBtn" class="btn small">Export Audit</button>
+      </div>
+    </header>
+
+    <!-- Main area -->
+    <main class="main">
+
+      <!-- Left: Face verification -->
+      <section class="card verify-card" id="faceCard">
+        <h2>Face Verification</h2>
+
+        <div class="video-wrap">
+          <video id="video" autoplay muted playsinline></video>
+          <canvas id="overlay"></canvas>
+        </div>
+
+        <div class="status-row">
+          <div id="status" class="status waiting">⌛ Waiting…</div>
+          <div class="meter"><div id="meterFill"></div></div>
+        </div>
+
+        <div class="controls">
+          <button id="proceedBtn" class="btn primary" disabled>Proceed to Exam</button>
+        </div>
+
+        <p class="hint">Make sure your face is centered, well-lit and unobstructed.</p>
+      </section>
+
+      <!-- Right: Exam + Proctor Log -->
+      <section class="card exam-card hidden" id="examCard">
+        <div class="exam-header">
+          <div>
+            <h2 id="examTitle">Exam — <span id="courseCode">Sample Paper</span></h2>
+            <div class="muted" id="candidateName"></div>
+            <div class="muted" id="proctorState">Proctor: idle</div>
+          </div>
+          <div class="chips">
+            <div class="chip" id="timerChip">00:00:00</div>
+            <div class="chip" id="faceChip">Face: —</div>
+          </div>
+        </div>
+
+        <div class="exam-body">
+          <div class="question-area">
+            <div class="q card-inner">
+              <h3 id="qTxt">Question will appear here</h3>
+              <div id="optBox" class="opts"></div>
+            </div>
+
+            <div class="nav">
+              <button id="prevBtn" class="btn outline">Previous</button>
+              <button id="nextBtn" class="btn outline">Next</button>
+            </div>
+
+            <div class="submit-row">
+              <button id="submitBtn" class="btn warn">Submit Now</button>
+            </div>
+          </div>
+
+          <aside class="log-area">
+            <h3>Proctor log</h3>
+            <div id="log" class="log"></div>
+            <div class="log-actions">
+              <button id="clearLogBtn" class="btn small outline">Clear</button>
+              <button id="downloadBtn" class="btn small">Download</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Termination Screen -->
+      <section class="card hidden" id="terminatedCard">
+        <h2 style="color:#b91c1c;">❌ Exam Terminated</h2>
+        <p id="terminatedReason" style="font-weight:600;"></p>
+        <p><i>Your exam written so far has been recorded.</i><p>
+
+        <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end;">
+          <button class="logoutBtn" id="logoutBtnTerm">Logout</button>
+        </div>
+      </section>
+
+      <!-- Completion Screen -->
+      <section class="card hidden" id="completionCard">
+      <h2 style="color:#16a34a;">✅ Exam Completed</h2>
+      <p id="completionMessage"></p>
+
+      <!-- Completion Summary -->
+      <div class="summary-card">
+        <p><strong>Candidate:</strong> <span id="candidateSummary"></span></p>
+        <p><strong>Course:</strong> <span id="courseSummary"></span></p>
+        <p><strong>Score:</strong> <span id="scoreSummary"></span></p>
+        <p><strong>Time Taken:</strong> <span id="timeSummary"></span></p>
+      </div>
+
+      <p class="muted">Your responses have been recorded successfully.</p>
+
+      <!-- Buttons -->
+      <div class="actions">
+        <button class="logoutBtn" id="logoutBtnCompletion">Logout</button>
+      </div>
+    </section>
+
+
+    </main>
+
+    <footer class="foot">
+      <div class="copyright">© NovaCBT</div>
+      <div class="version">v1.0</div>
+    </footer>
+  </div>
+
+  <!-- TensorFlow.js -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.20.0/dist/tf.min.js"></script>
+
+  <!-- BlazeFace model -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/blazeface@0.0.7/dist/blazeface.min.js"></script>
+
+  <script src="script.js"></script>
+</body>
+</html>
